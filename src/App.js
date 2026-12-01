@@ -1,24 +1,28 @@
+import { useState } from 'react';
 import logo from './logo.svg';
 import './App.css';
 
 function App() {
+  async function Buscar_livros() {
+  const api = await fetch ('https://potterapi-fedeperin.vercel.app/pt/books')
+  const retornoApi = await api.json();
+  setLivros(retornoApi)
+} 
+  const [livros, setLivros] = useState([]);
+  const [livroEscolhido, setLivroEscolhido] = useState(null)
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <h1>Catálogo de Livros da Saga Harry Potter</h1>
+    <button onClick={() => Buscar_livros()} > Buscar Livros:</button>
+    <ul>
+      {livros.map((livro) => <li onClick={() => setLivroEscolhido(livro)} key = {livro.index}> {livro.title};{livro.releaseDate.slice(-4)} </li>)}
+    </ul>
+    <p>{livroEscolhido ? livroEscolhido.title : 'nenhum'}</p>
+    <p>{livroEscolhido ? livroEscolhido.releaseDate.slice(-4) : 'nenhum'}</p>
+    <p>{livroEscolhido ? livroEscolhido.description : 'nenhum'}</p>
+    <p>{livroEscolhido ? livroEscolhido.pages : 'nenhum'}</p>
+    <img src= {livroEscolhido.cover} ></img>
+    </>
   );
 }
 
