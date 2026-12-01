@@ -1,70 +1,99 @@
-# Getting Started with Create React App
+# Catálogo de Livros - Harry Potter
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Descrição
 
-## Available Scripts
+Aplicação web desenvolvida em React com o objetivo de apresentar um catálogo dos livros da saga Harry Potter. Os dados são obtidos por meio de uma API externa, permitindo que o usuário visualize os livros disponíveis e consulte informações específicas de cada obra.
 
-In the project directory, you can run:
+O projeto foi desenvolvido como atividade prática, aplicando conceitos de componentes, gerenciamento de estados, consumo de API e organização de código em React.
 
-### `npm start`
+## Funcionalidades
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Buscar livros:** realiza uma requisição à API para obter a lista de livros.
+- **Listagem:** apresenta os títulos e os anos de lançamento das obras.
+- **Detalhes do livro:** permite selecionar um livro para visualizar sua capa, título, ano de lançamento, descrição e quantidade de páginas, quando disponível.
+- **Fechar detalhes:** permite fechar o card de informações e retornar à visualização da lista.
+- **Carregamento:** apresenta uma mensagem enquanto os dados estão sendo buscados.
+- **Tratamento de erros:** informa quando ocorre uma falha na requisição e disponibiliza a opção de tentar novamente.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tecnologias utilizadas
 
-### `npm test`
+- React
+- JavaScript
+- HTML5
+- CSS3
+- Fetch API
+- Potter API
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## API utilizada
 
-### `npm run build`
+Os dados dos livros são obtidos por meio da Potter API:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+https://potterapi-fedeperin.vercel.app/pt/books
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Organização do projeto
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```text
+src/
+├── components/
+│   ├── BookList.js
+│   └── BookCard.js
+├── App.js
+├── App.css
+└── index.js
+```
 
-### `npm run eject`
+- **App.js:** componente principal, responsável pelo gerenciamento dos estados e pela busca dos livros na API.
+- **BookList.js:** responsável por apresentar a lista de livros e permitir a seleção de uma obra.
+- **BookCard.js:** responsável por exibir as informações detalhadas do livro selecionado.
+- **App.css:** contém os estilos da aplicação.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Como executar o projeto
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Clone este repositório:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+git clone URL_DO_REPOSITORIO
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+2. Entre na pasta do projeto:
 
-## Learn More
+```bash
+cd NOME_DO_PROJETO
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+3. Instale as dependências:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm install
+```
 
-### Code Splitting
+4. Execute a aplicação:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm start
+```
 
-### Analyzing the Bundle Size
+5. Acesse no navegador o endereço disponibilizado pelo React.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Equipe e responsabilidades
 
-### Making a Progressive Web App
+| Integrante | Responsabilidade |
+|---|---|
+| Lucas Macedo | Scrum Master e Desenvolvedor |
+| Tamires Costa | Testadora |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Testes
 
-### Advanced Configuration
+Foram considerados testes funcionais para verificar o comportamento da aplicação, incluindo:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- Busca e carregamento dos livros.
+- Exibição correta da lista.
+- Seleção de um livro.
+- Exibição das informações detalhadas.
+- Fechamento do card.
+- Tratamento de falhas na requisição.
+- Funcionamento da opção de tentar novamente.
 
-### Deployment
+## Considerações finais
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+O desenvolvimento desta aplicação permitiu colocar em prática conceitos fundamentais do React, principalmente a criação e reutilização de componentes, o gerenciamento de estados com `useState` e o consumo de dados de uma API externa. Também foram trabalhados aspectos de organização, colaboração e divisão de responsabilidades durante o desenvolvimento do projeto.
