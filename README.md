@@ -52,13 +52,13 @@ src/
 1. Clone este repositório:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/luferc1/coding-potter-books.git
 ```
 
 2. Entre na pasta do projeto:
 
 ```bash
-cd NOME_DO_PROJETO
+cd coding-potter-books
 ```
 
 3. Instale as dependências:
